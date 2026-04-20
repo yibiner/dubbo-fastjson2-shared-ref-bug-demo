@@ -1,0 +1,41 @@
+.DS_Store
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.springBeans
+.sts4-cache/
+
+# Build outputs
+target/
+**/target/
+.mvn/timing.properties
+dependency-reduced-pom.xml
+release.properties
+
+# Runtime files
+logs/
+**/logs/
+*.log
+*.out
+*.err
+*.pid
+*.pid.lock
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# Temp files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~

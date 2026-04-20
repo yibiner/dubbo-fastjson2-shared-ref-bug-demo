@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: demo-consumer
+  main:
+    web-application-type: none
+
+dubbo:
+  reference:
+    com.demo.api.QueryService:
+      url: dubbo://127.0.0.1:20880?prefer.serialization=fastjson2,hessian2
+  application:
+    name: demo-consumer
+    qos-enable: false
+  registry:
+    address: N/A
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n"

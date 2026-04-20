@@ -1,0 +1,359 @@
+
+=== A. HashSet + 共享引用 + ReferenceDetection ===
+source container  = HashSet
+decoded container = HashSet
+jsonb as json     = {
+	"@type":"HashSet",
+	"@value":[
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0001",
+			"statusCodeSet":{
+				"@type":"LinkedHashSet",
+				"@value":[
+					"code_1",
+					"code_2",
+					"code_3",
+					"code_4",
+					"code_5",
+					"code_6",
+					"code_7",
+					"code_8",
+					"code_9"
+				]
+			}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0002",
+			"statusCodeSet":{"$ref":"$.statusCodeSet"}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0003",
+			"statusCodeSet":{"$ref":"#-1"}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0004",
+			"statusCodeSet":{"$ref":"#-1"}
+		}
+	]
+}
+  SN-0003 -> size=-1, value=null
+  SN-0002 -> size=-1, value=null
+  SN-0001 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+  SN-0004 -> size=-1, value=null
+summary           = full=1, null=3
+
+=== B. HashSet + 独立副本 ===
+source container  = HashSet
+decoded container = HashSet
+jsonb as json     = {
+	"@type":"HashSet",
+	"@value":[
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0001",
+			"statusCodeSet":{
+				"@type":"LinkedHashSet",
+				"@value":[
+					"code_1",
+					"code_2",
+					"code_3",
+					"code_4",
+					"code_5",
+					"code_6",
+					"code_7",
+					"code_8",
+					"code_9"
+				]
+			}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0002",
+			"statusCodeSet":{
+				"@type":"#4",
+				"@value":[
+					"code_1",
+					"code_2",
+					"code_3",
+					"code_4",
+					"code_5",
+					"code_6",
+					"code_7",
+					"code_8",
+					"code_9"
+				]
+			}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0003",
+			"statusCodeSet":{
+				"@type":"#4",
+				"@value":[
+					"code_1",
+					"code_2",
+					"code_3",
+					"code_4",
+					"code_5",
+					"code_6",
+					"code_7",
+					"code_8",
+					"code_9"
+				]
+			}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0004",
+			"statusCodeSet":{
+				"@type":"#4",
+				"@value":[
+					"code_1",
+					"code_2",
+					"code_3",
+					"code_4",
+					"code_5",
+					"code_6",
+					"code_7",
+					"code_8",
+					"code_9"
+				]
+			}
+		}
+	]
+}
+  SN-0001 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+  SN-0002 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+  SN-0003 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+  SN-0004 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+summary           = full=4, null=0
+
+=== C. LinkedHashSet + 共享引用 ===
+source container  = LinkedHashSet
+decoded container = HashSet
+jsonb as json     = {
+	"@type":"LinkedHashSet",
+	"@value":[
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0001",
+			"statusCodeSet":{
+				"@type":"#0",
+				"@value":[
+					"code_1",
+					"code_2",
+					"code_3",
+					"code_4",
+					"code_5",
+					"code_6",
+					"code_7",
+					"code_8",
+					"code_9"
+				]
+			}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0002",
+			"statusCodeSet":{"$ref":"$[0].statusCodeSet"}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0003",
+			"statusCodeSet":{"$ref":"#-1"}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0004",
+			"statusCodeSet":{"$ref":"#-1"}
+		}
+	]
+}
+  SN-0003 -> size=-1, value=null
+  SN-0002 -> size=-1, value=null
+  SN-0001 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+  SN-0004 -> size=-1, value=null
+summary           = full=1, null=3
+
+=== D. HashSet + 共享引用 + 去掉 ReferenceDetection ===
+source container  = HashSet
+decoded container = HashSet
+jsonb as json     = {
+	"@type":"HashSet",
+	"@value":[
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0001",
+			"statusCodeSet":{
+				"@type":"LinkedHashSet",
+				"@value":[
+					"code_1",
+					"code_2",
+					"code_3",
+					"code_4",
+					"code_5",
+					"code_6",
+					"code_7",
+					"code_8",
+					"code_9"
+				]
+			}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0002",
+			"statusCodeSet":{
+				"@type":"#4",
+				"@value":[
+					"code_1",
+					"code_2",
+					"code_3",
+					"code_4",
+					"code_5",
+					"code_6",
+					"code_7",
+					"code_8",
+					"code_9"
+				]
+			}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0003",
+			"statusCodeSet":{
+				"@type":"#4",
+				"@value":[
+					"code_1",
+					"code_2",
+					"code_3",
+					"code_4",
+					"code_5",
+					"code_6",
+					"code_7",
+					"code_8",
+					"code_9"
+				]
+			}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0004",
+			"statusCodeSet":{
+				"@type":"#4",
+				"@value":[
+					"code_1",
+					"code_2",
+					"code_3",
+					"code_4",
+					"code_5",
+					"code_6",
+					"code_7",
+					"code_8",
+					"code_9"
+				]
+			}
+		}
+	]
+}
+  SN-0001 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+  SN-0002 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+  SN-0003 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+  SN-0004 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+summary           = full=4, null=0
+
+=== E. HashSet + 共享引用 + 去掉 UseNativeObject ===
+source container  = HashSet
+decoded container = HashSet
+jsonb as json     = {
+	"@type":"HashSet",
+	"@value":[
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0001",
+			"statusCodeSet":{
+				"@type":"LinkedHashSet",
+				"@value":[
+					"code_1",
+					"code_2",
+					"code_3",
+					"code_4",
+					"code_5",
+					"code_6",
+					"code_7",
+					"code_8",
+					"code_9"
+				]
+			}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0002",
+			"statusCodeSet":{"$ref":"$.statusCodeSet"}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0003",
+			"statusCodeSet":{"$ref":"#-1"}
+		},
+		{
+			"@type":"com.demo.api.StatusQuery",
+			"sn":"SN-0004",
+			"statusCodeSet":{"$ref":"#-1"}
+		}
+	]
+}
+  SN-0003 -> size=-1, value=null
+  SN-0002 -> size=-1, value=null
+  SN-0001 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+  SN-0004 -> size=-1, value=null
+summary           = full=1, null=3
+
+=== F. List + 共享引用 ===
+source container  = ArrayList
+decoded container = ArrayList
+jsonb as json     = [
+	{
+		"@type":"com.demo.api.StatusQuery",
+		"sn":"SN-0001",
+		"statusCodeSet":{
+			"@type":"LinkedHashSet",
+			"@value":[
+				"code_1",
+				"code_2",
+				"code_3",
+				"code_4",
+				"code_5",
+				"code_6",
+				"code_7",
+				"code_8",
+				"code_9"
+			]
+		}
+	},
+	{
+		"@type":"com.demo.api.StatusQuery",
+		"sn":"SN-0002",
+		"statusCodeSet":{"$ref":"$[0].statusCodeSet"}
+	},
+	{
+		"@type":"com.demo.api.StatusQuery",
+		"sn":"SN-0003",
+		"statusCodeSet":{"$ref":"#-1"}
+	},
+	{
+		"@type":"com.demo.api.StatusQuery",
+		"sn":"SN-0004",
+		"statusCodeSet":{"$ref":"#-1"}
+	}
+]
+  SN-0001 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+  SN-0002 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+  SN-0003 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+  SN-0004 -> size=9, value=[code_1, code_4, code_5, code_2, code_3, code_8, code_9, code_6, code_7]
+summary           = full=4, null=0
+
+Process finished with exit code 0

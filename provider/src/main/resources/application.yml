@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: demo-provider
+
+server:
+  port: 18080
+
+dubbo:
+  application:
+    name: demo-provider
+    qos-enable: false
+  protocol:
+    name: dubbo
+    host: 127.0.0.1
+    port: 20880
+    serialization: fastjson2
+  registry:
+    address: N/A
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n"
